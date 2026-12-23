@@ -29,7 +29,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#1a1d2a}
  const fail=(txt,retry=true)=>{if(pane.hidden)return;msg.textContent=txt;button.hidden=!retry;pane.querySelector('i').hidden=true;button.onclick=()=>location.reload()};
  if(!/^[a-zA-Z0-9_-]{43}$/.test(ticket))return fail('請用收到嘅完整試玩連結開啟。',false);
  if(!('serviceWorker' in navigator)||!crypto.subtle||!globalThis.DecompressionStream)return fail('請用新版 Safari 或 Chrome 開啟完整連結。',false);
- const data={type:'od-session',rev:'6ea1dd7ed233b0df81ee',id:[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),pass:Uint8Array.from(atob(ticket.replaceAll('-','+').replaceAll('_','/')),v=>v.charCodeAt(0))};
+ const data={type:'od-session',rev:'6156a385b4b0a7d7049e',id:[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),pass:Uint8Array.from(atob(ticket.replaceAll('-','+').replaceAll('_','/')),v=>v.charCodeAt(0))};
  const sw=navigator.serviceWorker;
  const timer=setTimeout(()=>fail('準備時間比平時長，請檢查網絡再試。'),45000);
  try{
